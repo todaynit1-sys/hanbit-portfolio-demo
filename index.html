@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한빛 포트폴리오</title>
+<style>
+  :root { --paper:#F7F4EC; --ink:#1E2A26; --green:#1E5A46; --mint:#E3EEE7; --white:#FFFFFF; --line:#D8DDD6; --sub:#5E6B66; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--paper); color:var(--ink); font-family:'Pretendard','Noto Sans KR',sans-serif; line-height:1.7; word-break:keep-all; }
+  a { color:inherit; text-decoration:none; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
+
+  /* ① 메뉴 */
+  header.top { border-bottom:1px solid var(--line); background:var(--paper); position:sticky; top:0; z-index:5; }
+  .top .wrap { display:flex; align-items:center; justify-content:space-between; height:68px; }
+  .brand { font-weight:800; font-size:18px; display:flex; align-items:center; gap:10px; }
+  .brand .dot { width:28px; height:28px; border-radius:50%; background:var(--mint); border:1px solid var(--line); display:inline-block; }
+  .menu { display:flex; gap:34px; font-size:15px; }
+  .btn { display:inline-block; padding:11px 18px; border-radius:6px; font-size:15px; font-weight:600; }
+  .btn-line { border:1px solid var(--line); background:var(--white); }
+  .btn-fill { background:var(--green); color:#fff; }
+
+  /* ② 첫 화면 */
+  .hero .wrap { display:grid; grid-template-columns:1.3fr 1fr; gap:56px; align-items:center; padding-top:96px; padding-bottom:110px; }
+  .eyebrow { font-size:14px; font-weight:700; color:var(--green); margin-bottom:16px; }
+  .hero h1 { font-size:46px; line-height:1.22; font-weight:800; letter-spacing:-1px; margin-bottom:22px; }
+  .hero h1 .g { color:var(--green); font-weight:700; }
+  .hero h1 .l { display:block; white-space:nowrap; }
+  .hero h1 br.m { display:none; }
+  .hero p.lead { font-size:18px; color:var(--sub); margin-bottom:30px; }
+  .hero .btns { display:flex; gap:10px; flex-wrap:wrap; }
+  .frame { border:1px solid var(--line); border-radius:12px; padding:10px; background:var(--white); }
+  .frame .ph { height:360px; border-radius:8px; background:var(--mint); display:flex; align-items:center; justify-content:center; color:var(--sub); font-size:16px; border:1px dashed #AFC3B8; }
+
+  /* ④ 소개 */
+  .about { background:var(--mint); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .about .wrap { padding-top:90px; padding-bottom:90px; }
+  .sec-title { font-size:38px; font-weight:800; line-height:1.3; margin-bottom:34px; letter-spacing:-.5px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:56px; }
+  .col h3 { font-size:17px; padding-bottom:12px; border-bottom:2px solid var(--green); margin-bottom:18px; }
+  .col p { color:var(--sub); font-size:16px; margin-bottom:12px; }
+  .col dl dt { font-size:14px; color:var(--green); font-weight:700; margin-top:16px; }
+  .col dl dt:first-child { margin-top:0; }
+  .col dl dd { font-size:16px; }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  .tag { border:1px solid var(--line); background:var(--white); border-radius:999px; padding:5px 14px; font-size:14px; }
+
+  /* ⑥ 결과물 (진한 초록 구간) */
+  .works { background:var(--green); color:#fff; }
+  .works .wrap { padding-top:96px; padding-bottom:100px; }
+  .works .sec-title { color:#fff; }
+  .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .card { border:1px solid rgba(255,255,255,.35); border-radius:10px; padding:28px 24px; }
+  .card.on { background:#164536; }
+  .card .no { font-size:13px; opacity:.75; margin-bottom:8px; }
+  .card h3 { font-size:22px; margin-bottom:12px; }
+  .card p { font-size:15px; opacity:.9; margin-bottom:18px; }
+  .card .link { display:inline-block; font-size:13px; border:1px dashed rgba(255,255,255,.55); border-radius:999px; padding:4px 12px; opacity:.85; }
+
+  /* ⑧ 문의 */
+  .contact .wrap { text-align:center; padding-top:100px; padding-bottom:90px; }
+  .contact .sec-title { margin-bottom:14px; }
+  .contact .mail { font-size:18px; color:var(--sub); margin-bottom:26px; display:block; }
+
+  /* ⑨ */
+  footer .wrap { border-top:1px solid var(--line); padding-top:22px; padding-bottom:30px; font-size:14px; color:var(--sub); }
+
+  @media (max-width:820px) {
+    .menu { display:none; }
+    .hero .wrap { grid-template-columns:1fr; gap:36px; padding-top:56px; padding-bottom:64px; }
+    .hero h1 { font-size:30px; }
+    .hero h1 .l { white-space:normal; }
+    .hero h1 br.m { display:inline; }
+    .frame .ph { height:220px; }
+    .two, .cards { grid-template-columns:1fr; }
+    .sec-title { font-size:30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ① 메뉴 -->
+<header class="top">
+  <div class="wrap">
+    <a href="#" class="brand"><span class="dot"></span>한빛</a>
+    <nav class="menu">
+      <a href="#about">소개</a>
+      <a href="#works">결과물</a>
+      <a href="#about">도구</a>
+      <a href="#contact">연락처</a>
+    </nav>
+    <a href="mailto:hanbit.portfolio@example.com" class="btn btn-line">이메일 보내기</a>
+  </div>
+</header>
+
+<!-- ② 첫 화면 -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">경영지원·운영지원</div>
+      <h1><span class="l">엑셀로 하던<br class="m"> 반복 업무를</span><span class="l g">작은 도구로 바꾸는 걸<br class="m"> 좋아합니다.</span></h1>
+      <p class="lead">대학 동아리 총무를 2년 맡으며 회비 정산과 행사 준비를 했습니다.</p>
+      <div class="btns">
+        <a href="#works" class="btn btn-fill">만든 결과물 보기</a>
+        <a href="mailto:hanbit.portfolio@example.com" class="btn btn-line">이메일 보내기</a>
+      </div>
+    </div>
+    <div class="frame"><div class="ph">[결과물 화면 넣을 자리]</div></div>
+  </div>
+</section>
+
+<!-- ④ 소개 -->
+<section class="about" id="about">
+  <div class="wrap">
+    <h2 class="sec-title">소개</h2>
+    <div class="two">
+      <div class="col">
+        <h3>자기소개</h3>
+        <p>대학 동아리 총무를 2년 맡으며 회비 정산과 행사 준비를 했습니다.</p>
+        <p>손으로 하던 정산을 AI와 함께 작은 웹 도구로 바꿔 보면서, 숫자를 직접 맞춰 보는 습관이 생겼습니다.</p>
+      </div>
+      <div class="col">
+        <h3>희망 직무와 도구</h3>
+        <dl>
+          <dt>희망 직무</dt><dd>경영지원·운영지원</dd>
+          <dt>쓸 줄 아는 도구</dt>
+          <dd><div class="tags"><span class="tag">엑셀</span><span class="tag">구글 시트</span><span class="tag">ChatGPT</span><span class="tag">Gemini</span></div></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 결과물 -->
+<section class="works" id="works">
+  <div class="wrap">
+    <h2 class="sec-title">만든 결과물</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="no">01</div>
+        <h3>동아리 회비 정산기</h3>
+        <p>회비와 낸 금액을 넣으면 미납자와 남은 금액을 보여 줌. 테스트 사례로 계산을 직접 확인</p>
+        <span class="link">링크: 아직 없음(준비 중)</span>
+      </div>
+      <div class="card on">
+        <div class="no">02</div>
+        <h3>월별 비용 대시보드</h3>
+        <p>비용 엑셀을 넣으면 합계·항목별 그래프·튀는 값을 보여 줌. 엑셀 합계와 일치하는지 확인</p>
+        <span class="link">링크: 아직 없음(준비 중)</span>
+      </div>
+      <div class="card">
+        <div class="no">03</div>
+        <h3>설문 응답 정리표</h3>
+        <p>주관식 응답을 주제별로 묶어 표로 정리</p>
+        <span class="link">링크: 아직 없음(준비 중)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑧ 문의 -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="sec-title">연락처</h2>
+    <span class="mail">hanbit.portfolio@example.com</span>
+    <a href="mailto:hanbit.portfolio@example.com" class="btn btn-fill">이메일 보내기</a>
+  </div>
+</section>
+
+<!-- ⑨ -->
+<footer><div class="wrap">© 2026 한빛</div></footer>
+</body>
+</html>
